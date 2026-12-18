@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-api",
+  "version": "1.0.0",
+  "description": "Personal Portfolio Management System - REST API with Express (Assignment 2)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "Urazbek Bek (SE-2512)",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
