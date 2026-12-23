@@ -13,14 +13,14 @@
 The goal of this assignment is to build a backend REST API with Node.js and Express.js for managing personal
 portfolio profiles. The main focus is on the **MVC architecture**, **modular routing** with `express.Router()`,
 **controllers**, **models**, **custom middleware** and **centralized error handling**.
-There is no frontend: every feature is available through HTTP endpoints.
+There is no frontend: every feature is available through HTTP endpoints and tested with Postman.
 
 ---
 
 ## How to Run
 
 ```bash
-git clone https://github.com/astanaera04-ai/portfolio-api.git
+git clone https://github.com/orazbek-bek/portfolio-api.git
 cd portfolio-api
 npm install
 npm start
@@ -43,7 +43,7 @@ portfolio-api/
 │   └── profileModel.js        # stores profiles in an array, CRUD data functions
 ├── routes/
 │   └── profileRoutes.js       # endpoints with express.Router()
-├── screenshots/               # testing screenshots for this report
+├── screenshots/               # Postman screenshots for this report
 ├── .gitignore
 ├── app.js                     # server setup, middleware, routes, error handling
 ├── package.json
@@ -236,11 +236,11 @@ so every error response has the same JSON format:
 
 ---
 
-## Step 7 – Testing the endpoints
+## Step 7 – Testing with Postman
 
-I tested every endpoint by sending HTTP requests with `curl` from the terminal (`-i` shows the status line and
-headers). I sent both valid and invalid requests and checked the status codes and JSON responses.
-The screenshots in Step 5 and Step 6 show each request together with the real response from the server.
+I created a Postman collection with all requests and tested every endpoint with both valid and invalid data.
+For each request I checked the status code and the JSON response. The screenshots in Step 5 and Step 6 show
+each request in Postman together with the response from the server.
 
 | # | Request | Expected | Result |
 |---|---------|----------|--------|
@@ -270,5 +270,5 @@ I wrote two custom middleware functions: a request logger and a validation middl
 before creating or updating a profile. All errors go through one centralized error handler, so the API always
 returns clear JSON error messages. I learned how middleware order works (the logger runs first, the 404 handler
 and the error handler run last) and how `next(err)` passes an error to the error handler.
-Finally, I tested all valid and invalid requests and checked every status code. A limitation of the project is that data is kept in
+Finally, I tested all valid and invalid requests in Postman and checked every status code. A limitation of the project is that data is kept in
 memory, so it resets when the server restarts; a database such as MongoDB would solve this.
